@@ -34,3 +34,21 @@ credentials.json
 
 # Logs
 *.log
+
+# Python virtual environment
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Generated databases
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+
+# Sensitive credentials
+.env
+secrets.h
+wifi_credentials.h
