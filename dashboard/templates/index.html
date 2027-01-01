@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Biryaniwala | Inventory Intelligence</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.8/dist/chart.umd.min.js"></script>
+</head>
+
+<body>
+
+    <aside class="sidebar">
+        <div class="brand">BIRYANIWALA</div>
+        <p class="subtitle">Inventory Intelligence</p>
+
+        <div class="nav-label">WORKSPACE</div>
+
+        <nav>
+            <a class="active" href="/dashboard">
+                Overview
+            </a>
+            <span>Inventory · Planned</span>
+            <span>Analytics · Planned</span>
+            <span>Forecasting · Planned</span>
+            <span>Suppliers · Planned</span>
+            <span>Settings · Planned</span>
+        </nav>
+
+        <div class="sidebar-footer">
+            MSc Data Science<br>
+            Prototype V1
+        </div>
+    </aside>
+
+    <main>
+
+        <header>
+            <div>
+                <p class="eyebrow">LIVE MONITORING</p>
+                <h1>Inventory Overview</h1>
+                <p class="muted">
+                    Real-time smart shelf monitoring
+                </p>
+            </div>
+
+            <div id="connection-status"
+                 class="status">
+                Connecting...
+            </div>
+        </header>
+
+        <div class="notice">
+            Prototype mode — sensor readings are
+            uncalibrated ADC counts, not kilograms.
+        </div>
+
+        <section class="metrics">
+
+            <div class="card">
+                <p>Device</p>
+                <h2>Shelf 001</h2>
+                <small>Prototype sensor</small>
+            </div>
+
+            <div class="card">
+                <p>Raw ADC</p>
+                <h2 id="raw-adc">--</h2>
+                <small>Unfiltered measurement</small>
+            </div>
+
+            <div class="card">
+                <p>Moving Average</p>
+                <h2 id="sma-adc">--</h2>
+                <small>SMA filter</small>
+            </div>
+
+            <div class="card">
+                <p>Exponential Average</p>
+                <h2 id="ema-adc">--</h2>
+                <small>EMA filter</small>
+            </div>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <div>
+                    <h2>Live Sensor Monitoring</h2>
+                    <p class="muted">
+                        Raw and filtered measurements
+                    </p>
+                </div>
+
+                <select id="history-limit">
+                    <option value="50">50 readings</option>
+                    <option value="100" selected>
+                        100 readings
+                    </option>
+                    <option value="500">
+                        500 readings
+                    </option>
+                </select>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="sensor-chart"></canvas>
+            </div>
+
+            <p id="last-update" class="muted">
+                Waiting for measurements...
+            </p>
+
+        </section>
+
+        <section class="panel">
+
+            <div class="panel-header">
+                <h2>Recent Sensor Readings</h2>
+                <button id="export-button">
+                    Export CSV
+                </button>
+            </div>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Device</th>
+                            <th>Raw ADC</th>
+                            <th>SMA</th>
+                            <th>EMA</th>
+                            <th>Timestamp (UTC)</th>
+                        </tr>
+                    </thead>
+                    <tbody id="readings-table"></tbody>
+                </table>
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="{{ url_for('static', filename='dashboard.js') }}"></script>
+
+</body>
+</html>

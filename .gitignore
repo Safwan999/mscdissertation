@@ -52,3 +52,4 @@ __pycache__/
 .env
 secrets.h
 wifi_credentials.h
+
